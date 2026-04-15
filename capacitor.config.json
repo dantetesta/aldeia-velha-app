@@ -1,0 +1,33 @@
+{
+  "appId": "br.com.aldeiavelha.guia",
+  "appName": "Aldeia Velha",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#FAFAF8",
+    "webContentsDebuggingEnabled": false
+  },
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true,
+    "allowNavigation": [
+      "*.googleapis.com",
+      "*.gstatic.com",
+      "*.anthropic.com",
+      "*.open-meteo.com",
+      "aldeia.city",
+      "ypuca.org",
+      "ricadventure.com.br"
+    ]
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 2000,
+      "backgroundColor": "#1D9E75",
+      "androidSplashResourceName": "splash",
+      "androidScaleType": "CENTER_CROP",
+      "showSpinner": false
+    }
+  }
+}

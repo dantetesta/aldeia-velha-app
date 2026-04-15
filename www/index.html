@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#1D9E75">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="description" content="Guia turístico completo de Aldeia Velha, Silva Jardim RJ — cachoeiras, hospedagem, eventos 2026, clima e Guia IA. Capital do Ecoturismo do Rio de Janeiro.">
+<meta name="keywords" content="Aldeia Velha, Silva Jardim, ecoturismo, cachoeiras, mico-leão-dourado, RJ, turismo">
+<title>Aldeia Velha — Guia Turístico 2026</title>
+<!-- Fontes Google com preconnect para performance -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --verde: #1D9E75; --verde-claro: #E1F5EE; --verde-borda: #9FE1CB;
+  --azul: #185FA5; --dourado: #BA7517; --vermelho: #A32D2D;
+  --bg: #FAFAF8; --bg2: #F4F3EF; --bg3: #ECEAE4;
+  --txt: #1C1A16; --txt2: #5A5750; --txt3: #9A9790;
+  --borda: rgba(30,28,20,0.1); --borda2: rgba(30,28,20,0.18);
+  --r: 10px; --r2: 14px;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#17160F; --bg2:#211F17; --bg3:#2C291F;
+    --txt:#F0EDE4; --txt2:#A09D94; --txt3:#6A6760;
+    --borda:rgba(255,248,220,0.1); --borda2:rgba(255,248,220,0.18);
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--txt);min-height:100vh}
+/* TOP BAR */
+.top{position:sticky;top:0;z-index:100;background:var(--bg);border-bottom:1px solid var(--borda);padding:10px 16px;display:flex;align-items:center;gap:10px;backdrop-filter:blur(12px)}
+.logo{font-family:'Playfair Display',serif;font-size:18px;color:var(--txt)}
+.logo b{color:var(--verde)}
+.badge{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;padding:3px 9px;border-radius:20px;background:var(--verde-claro);color:#085041;border:1px solid var(--verde-borda)}
+.clima-live{margin-left:auto;font-size:13px;color:var(--txt2);display:flex;align-items:center;gap:5px}
+.clima-live strong{color:var(--txt);font-size:15px}
+/* HERO */
+.hero{padding:20px 16px 16px;background:linear-gradient(135deg,var(--bg2) 0%,var(--bg) 100%);border-bottom:1px solid var(--borda)}
+.hero-title{font-family:'Playfair Display',serif;font-size:28px;line-height:1.15;margin-bottom:6px}
+.hero-title i{color:var(--verde)}
+.hero-sub{font-size:13px;color:var(--txt2);line-height:1.65;max-width:560px;margin-bottom:14px}
+.hero-stats{display:flex;flex-wrap:wrap;gap:18px}
+.hs{text-align:center}
+.hs-v{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;display:block;line-height:1}
+.hs-l{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.8px;text-transform:uppercase;color:var(--txt3);margin-top:3px;display:block}
+/* NAV — desktop: tabs horizontais; mobile: drawer lateral */
+.nav{display:flex;overflow-x:auto;scrollbar-width:none;padding:0 16px;border-bottom:1px solid var(--borda);background:var(--bg);position:sticky;top:53px;z-index:99}
+.nav::-webkit-scrollbar{display:none}
+.nb{flex-shrink:0;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.8px;text-transform:uppercase;padding:10px 13px;border:none;background:none;cursor:pointer;color:var(--txt3);border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s;font-weight:500}
+.nb:hover{color:var(--txt)}
+.nb.on{color:var(--verde);border-bottom-color:var(--verde)}
+/* HAMBÚRGUER — visível só no mobile */
+.hbg{display:none;flex-direction:column;justify-content:center;gap:5px;background:none;border:none;cursor:pointer;padding:6px;margin-left:-6px}
+.hbg span{display:block;width:22px;height:2px;background:var(--txt);border-radius:2px;transition:all .25s}
+.hbg.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hbg.open span:nth-child(2){opacity:0}
+.hbg.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+/* DRAWER */
+.drawer-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:200;opacity:0;transition:opacity .25s}
+.drawer-overlay.open{opacity:1}
+.drawer{position:fixed;top:0;left:0;width:260px;height:100vh;background:var(--bg);z-index:201;transform:translateX(-100%);transition:transform .28s cubic-bezier(.4,0,.2,1);overflow-y:auto;box-shadow:4px 0 24px rgba(0,0,0,.15)}
+.drawer.open{transform:translateX(0)}
+.drawer-head{padding:18px 18px 14px;border-bottom:1px solid var(--borda);display:flex;align-items:center;justify-content:space-between}
+.drawer-logo{font-family:'Playfair Display',serif;font-size:16px;color:var(--txt)}
+.drawer-logo b{color:var(--verde)}
+.drawer-close{background:none;border:none;font-size:20px;cursor:pointer;color:var(--txt2);line-height:1;padding:2px 4px}
+.drawer-nav{padding:10px 0}
+.dnb{display:flex;align-items:center;gap:10px;width:100%;padding:11px 20px;border:none;background:none;cursor:pointer;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.8px;text-transform:uppercase;color:var(--txt2);text-align:left;transition:all .15s;border-left:3px solid transparent}
+.dnb:hover{background:var(--bg2);color:var(--txt)}
+.dnb.on{color:var(--verde);border-left-color:var(--verde);background:var(--verde-claro)}
+.dnb-ico{font-size:15px;width:20px;flex-shrink:0}
+.drawer-site{padding:14px 18px;border-top:1px solid var(--borda);margin-top:4px}
+.drawer-site a{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--verde);text-decoration:none;font-family:'DM Mono',monospace}
+.drawer-site a:hover{text-decoration:underline}
+@media(max-width:700px){
+  .nav{display:none}
+  .hbg{display:flex}
+  .drawer-overlay{display:block;pointer-events:none}
+  .drawer-overlay.open{pointer-events:auto}
+}
+/* PAGES */
+.pg{display:none;padding:18px 16px 30px;max-width:880px;margin:0 auto}
+.pg.on{display:block}
+/* TYPOGRAPHY */
+.sec{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.8px;text-transform:uppercase;color:var(--txt3);margin:18px 0 10px;display:block}
+.sec:first-child{margin-top:0}
+/* CARDS GRID */
+.g2{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-bottom:14px}
+.g3{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px;margin-bottom:12px}
+.c{background:var(--bg);border:1px solid var(--borda);border-radius:var(--r2);overflow:hidden;transition:border-color .2s,transform .15s}
+.c:hover{border-color:var(--borda2);transform:translateY(-1px)}
+.cb{padding:13px 14px}
+.cbar{height:3px}
+.ico{font-size:18px;margin-bottom:7px;display:block}
+.nm{font-size:14px;font-weight:500;color:var(--txt);margin-bottom:2px}
+.tg{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:.7px;text-transform:uppercase;color:var(--txt3);margin-bottom:5px}
+.ds{font-size:12px;color:var(--txt2);line-height:1.58;margin-bottom:6px}
+.mt{font-size:11px;color:var(--txt3);padding-top:7px;border-top:1px solid var(--borda);font-family:'DM Mono',monospace;line-height:1.5}
+/* CHIPS */
+.chips{display:flex;flex-wrap:wrap;gap:3px;margin-top:5px}
+.chip{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;padding:2px 6px;border-radius:6px;background:var(--bg2);border:1px solid var(--borda);color:var(--txt2)}
+.chip.g{background:#EAF3DE;color:#2A6A3A;border-color:#C0DD97}
+.chip.a{background:#FAEEDA;color:#7A4000;border-color:#FAC775}
+.chip.b{background:#E6F1FB;color:#0C447C;border-color:#B5D4F4}
+.chip.t{background:#E1F5EE;color:#085041;border-color:#9FE1CB}
+.chip.r{background:#FCEBEB;color:#7A1A1A;border-color:#F7C1C1}
+/* INFO BOXES */
+.inf{background:var(--bg2);border:1px solid var(--borda);border-radius:var(--r);padding:12px 14px;margin-bottom:10px;font-size:12px;color:var(--txt2);line-height:1.65}
+.inf strong,.inf b{color:var(--txt)}
+.inf.w{border-left:3px solid #FAC775}
+.inf.g{border-left:3px solid var(--verde)}
+.inf.t{border-left:3px solid var(--verde-borda)}
+/* EVENTOS */
+.evl{border:1px solid var(--borda);border-radius:var(--r2);overflow:hidden;margin-bottom:12px}
+.evr{display:flex;gap:12px;padding:10px 14px;border-bottom:1px solid var(--borda);align-items:flex-start}
+.evr:last-child{border-bottom:none}
+.evr:hover{background:var(--bg2)}
+.evm{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1px;text-transform:uppercase;color:var(--verde);flex-shrink:0;width:38px;margin-top:2px}
+.evn{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:1px}
+.evi{font-size:11px;color:var(--txt2);line-height:1.5}
+/* CLIMA */
+.mes-grid{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-bottom:12px}
+@media(max-width:480px){.mes-grid{grid-template-columns:repeat(4,1fr)}}
+.mb{border:1px solid var(--borda);border-radius:var(--r);padding:8px 3px;text-align:center;cursor:pointer;background:var(--bg2);transition:all .15s}
+.mb:hover,.mb.on{border-color:var(--verde);background:var(--verde-claro)}
+.mb-n{font-size:11px;font-weight:500;color:var(--txt);display:block}
+.mb-i{font-size:15px;display:block;margin:3px 0}
+.mb-t{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);display:block}
+.md{background:var(--bg2);border:1px solid var(--borda);border-radius:var(--r2);padding:14px;margin-bottom:12px}
+.md-h{display:flex;align-items:center;gap:12px;margin-bottom:11px}
+.md-i{font-size:28px}
+.md-nm{font-family:'Playfair Display',serif;font-size:17px;color:var(--txt)}
+.md-sub{font-size:11px;color:var(--txt2);margin-top:2px}
+.md-g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px}
+.mds{background:var(--bg);border:1px solid var(--borda);border-radius:var(--r);padding:9px;text-align:center}
+.mds-v{font-family:'Playfair Display',serif;font-size:20px;font-weight:600;display:block;line-height:1;margin-bottom:3px}
+.mds-l{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;color:var(--txt3);display:block}
+.md-d{font-size:12px;color:var(--txt2);line-height:1.62}
+.cb2{display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.cb2-n{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt2);width:22px;flex-shrink:0}
+.cb2-t{flex:1;height:7px;background:var(--borda);border-radius:4px;overflow:hidden}
+.cb2-f{height:100%;border-radius:4px;transition:width .6s ease}
+.cb2-v{font-family:'DM Mono',monospace;font-size:9px;color:var(--txt3);width:42px;text-align:right;flex-shrink:0}
+/* GALERIA */
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:9px;margin-bottom:14px}
+.gcard{border:1px solid var(--borda);border-radius:var(--r2);overflow:hidden;background:var(--bg);transition:transform .2s,border-color .2s}
+.gcard:hover{transform:translateY(-2px);border-color:var(--borda2)}
+.gcard svg{display:block;width:100%;height:110px}
+.gcap{padding:9px 12px}
+.gcap-n{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:1px}
+.gcap-s{font-size:11px;color:var(--txt2)}
+/* ENTORNO */
+.eg{display:grid;grid-template-columns:repeat(auto-fill,minmax(195px,1fr));gap:8px;margin-bottom:12px}
+.ec{background:var(--bg);border:1px solid var(--borda);border-radius:var(--r2);padding:12px 14px;transition:border-color .2s}
+.ec:hover{border-color:var(--verde)}
+.ed{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;color:var(--verde);margin-bottom:4px}
+.en{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:4px}
+.ep{font-size:11px;color:var(--txt2);line-height:1.55}
+/* CONSCIENTE */
+.rg{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px solid var(--borda)}
+.rg:last-child{border-bottom:none}
+.rgi{font-size:16px;flex-shrink:0}
+.rgt{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:2px}
+.rgp{font-size:12px;color:var(--txt2);line-height:1.55}
+/* CONTATOS */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:7px;margin-bottom:11px}
+.cc{background:var(--bg);border:1px solid var(--borda);border-radius:var(--r2);padding:10px 12px;transition:border-color .2s}
+.cc:hover{border-color:var(--verde)}
+.cc-c{font-family:'DM Mono',monospace;font-size:9px;text-transform:uppercase;color:var(--verde);margin-bottom:3px}
+.cc-n{font-size:13px;font-weight:500;color:var(--txt);margin-bottom:2px}
+.cc-i{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);line-height:1.5}
+input.sb{width:100%;font-size:13px;padding:9px 13px;border:1px solid var(--borda2);border-radius:var(--r);background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;margin-bottom:10px;outline:none;transition:border-color .2s}
+input.sb:focus{border-color:var(--verde)}
+.hg{margin-bottom:3px}
+/* PLANNER */
+.pr{display:flex;align-items:center;gap:8px;margin-bottom:13px}
+.pb{flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden}
+.pf{height:100%;background:var(--verde);border-radius:3px;transition:width .4s ease}
+.pt{font-family:'DM Mono',monospace;font-size:11px;color:var(--txt2);white-space:nowrap}
+.rst{font-family:'DM Mono',monospace;font-size:9px;padding:3px 9px;border:1px solid var(--borda2);border-radius:6px;background:none;color:var(--txt3);cursor:pointer;transition:background .15s}
+.rst:hover{background:var(--bg2)}
+.chk{display:flex;align-items:flex-start;gap:9px;padding:9px 12px;background:var(--bg2);border:1px solid var(--borda);border-radius:var(--r);cursor:pointer;user-select:none;margin-bottom:5px;transition:all .15s}
+.chk:hover{border-color:var(--verde)}
+.chk.done{opacity:.5}
+.chk.done .ct{text-decoration:line-through;color:var(--txt3)}
+.cbox{width:17px;height:17px;border-radius:4px;border:1px solid var(--borda2);flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:10px;margin-top:1px;transition:all .2s}
+.chk.done .cbox{background:var(--verde);border-color:var(--verde);color:#fff}
+.ct{font-size:12px;color:var(--txt);flex:1;line-height:1.4}
+.cs{font-size:10px;color:var(--txt2);margin-top:1px;display:block}
+.stit{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:1.2px;text-transform:uppercase;color:var(--txt3);margin:12px 0 7px;padding-bottom:5px;border-bottom:1px solid var(--borda)}
+/* IA */
+.ia-box{background:var(--bg2);border:1px solid var(--borda);border-radius:var(--r2);padding:14px}
+.ia-msgs{min-height:160px;max-height:340px;overflow-y:auto;display:flex;flex-direction:column;gap:9px;margin-bottom:11px}
+.msg{max-width:87%;font-size:13px;line-height:1.65;padding:10px 13px;border-radius:var(--r2)}
+.msg.u{align-self:flex-end;background:var(--bg);border:1px solid var(--borda2);color:var(--txt)}
+.msg.b{align-self:flex-start;background:#E1F5EE;color:#085041;border:1px solid #9FE1CB}
+.msg.ld{opacity:.45;font-style:italic}
+.ia-r{display:flex;gap:8px;margin-top:11px}
+input.ia-inp{flex:1;font-size:13px;padding:9px 13px;border:1px solid var(--borda2);border-radius:var(--r);background:var(--bg);color:var(--txt);font-family:'DM Sans',sans-serif;outline:none;transition:border-color .2s}
+input.ia-inp:focus{border-color:var(--verde)}
+.ia-btn{font-size:13px;padding:9px 16px;border:1px solid var(--borda2);border-radius:var(--r);background:var(--bg);color:var(--txt);cursor:pointer;font-family:'DM Sans',sans-serif;flex-shrink:0;transition:all .15s;font-weight:500}
+.ia-btn:hover{background:var(--verde);color:#fff;border-color:var(--verde)}
+.ia-btn:disabled{opacity:.4;cursor:not-allowed}
+.sugs{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.sug{font-size:11px;padding:5px 10px;border:1px solid var(--borda);border-radius:var(--r);background:var(--bg);color:var(--txt2);cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .15s}
+.sug:hover{border-color:var(--verde);color:var(--verde)}/* BOTÃO VER NO SITE */
+.btn-site{display:inline-flex;align-items:center;gap:4px;font-family:'DM Mono',monospace;font-size:10px;letter-spacing:.5px;text-transform:uppercase;color:var(--verde);text-decoration:none;padding:4px 9px;border:1px solid var(--verde-borda);border-radius:6px;background:var(--verde-claro);margin-top:7px;transition:all .15s}
+.btn-site:hover{background:var(--verde);color:#fff;border-color:var(--verde)}
+</style>
+</head>
+<body>
+
+<!-- DRAWER OVERLAY + LATERAL -->
+<div class="drawer-overlay" id="dOverlay" onclick="closeDrawer()"></div>
+<div class="drawer" id="drawer">
+  <div class="drawer-head">
+    <span class="drawer-logo"><b>Aldeia Velha</b></span>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-nav">
+    <button class="dnb on" data-pg="i" onclick="DP('i',this)"><span class="dnb-ico">🏠</span>Início</button>
+    <button class="dnb" data-pg="ca" onclick="DP('ca',this)"><span class="dnb-ico">💧</span>Cachoeiras</button>
+    <button class="dnb" data-pg="ho" onclick="DP('ho',this)"><span class="dnb-ico">🏡</span>Hospedagem</button>
+    <button class="dnb" data-pg="ga" onclick="DP('ga',this)"><span class="dnb-ico">🍽️</span>Gastronomia</button>
+    <button class="dnb" data-pg="av" onclick="DP('av',this)"><span class="dnb-ico">🧗</span>Aventura</button>
+    <button class="dnb" data-pg="ev" onclick="DP('ev',this)"><span class="dnb-ico">🎵</span>Eventos 2026</button>
+    <button class="dnb" data-pg="cl" onclick="DP('cl',this)"><span class="dnb-ico">☀️</span>Clima</button>
+    <button class="dnb" data-pg="gl" onclick="DP('gl',this)"><span class="dnb-ico">🖼️</span>Galeria</button>
+    <button class="dnb" data-pg="en" onclick="DP('en',this)"><span class="dnb-ico">🗺️</span>Entorno</button>
+    <button class="dnb" data-pg="co" onclick="DP('co',this)"><span class="dnb-ico">🌿</span>Consciente</button>
+    <button class="dnb" data-pg="ct" onclick="DP('ct',this)"><span class="dnb-ico">📞</span>Contatos</button>
+    <button class="dnb" data-pg="pl" onclick="DP('pl',this)"><span class="dnb-ico">✅</span>Planner</button>
+    <button class="dnb" data-pg="ia" onclick="DP('ia',this)"><span class="dnb-ico">✦</span>Guia IA</button>
+  </div>
+  <div class="drawer-site">
+    <a href="https://aldeia.city" target="_blank" rel="noopener">🌐 aldeia.city — portal oficial ↗</a>
+  </div>
+</div>
+
+<div class="top">
+  <button class="hbg" id="hbgBtn" onclick="toggleDrawer()">
+    <span></span><span></span><span></span>
+  </button>
+  <span class="logo"><b>Aldeia Velha</b> · Guia 2026</span>
+  <span class="badge">Capital do Ecoturismo RJ</span>
+  <div class="clima-live">
+    <span id="cIco">🌤️</span>
+    <span><strong id="cT">—</strong> <span id="cD" style="font-size:11px">...</span></span>
+  </div>
+</div>
+
+<div class="hero">
+  <h1 class="hero-title">Aldeia Velha<br><i>— Silva Jardim, RJ</i></h1>
+  <p class="hero-sub">Fundada em 1748 por um padre italiano. Capital do Ecoturismo do Estado do Rio de Janeiro — cachoeiras cristalinas, Mico-Leão-Dourado e a 1ª Reserva Biológica do Brasil na sua porta.</p>
+  <div class="hero-stats">
+    <div class="hs"><span class="hs-v" style="color:var(--verde)">1748</span><span class="hs-l">fundação</span></div>
+    <div class="hs"><span class="hs-v" style="color:var(--azul)">135km</span><span class="hs-l">do Rio</span></div>
+    <div class="hs"><span class="hs-v" style="color:var(--verde)">4.800</span><span class="hs-l">micos</span></div>
+    <div class="hs"><span class="hs-v" style="color:var(--verde)">275</span><span class="hs-l">aves</span></div>
+    <div class="hs"><span class="hs-v" style="color:var(--dourado)">14ª</span><span class="hs-l">ed. forró</span></div>
+    <div class="hs"><span class="hs-v" style="color:var(--txt2)">~900</span><span class="hs-l">habitantes</span></div>
+  </div>
+</div>
+
+<nav class="nav">
+  <button class="nb on" onclick="P('i',this)">Início</button>
+  <button class="nb" onclick="P('ca',this)">Cachoeiras</button>
+  <button class="nb" onclick="P('ho',this)">Hospedagem</button>
+  <button class="nb" onclick="P('ga',this)">Gastronomia</button>
+  <button class="nb" onclick="P('av',this)">Aventura</button>
+  <button class="nb" onclick="P('ev',this)">Eventos 2026</button>
+  <button class="nb" onclick="P('cl',this)">Clima</button>
+  <button class="nb" onclick="P('gl',this)">Galeria</button>
+  <button class="nb" onclick="P('en',this)">Entorno</button>
+  <button class="nb" onclick="P('co',this)">Consciente</button>
+  <button class="nb" onclick="P('ct',this)">Contatos</button>
+  <button class="nb" onclick="P('pl',this)">✅ Planner</button>
+  <button class="nb" onclick="P('ia',this)">Guia IA ✦</button>
+</nav>
+
+<!-- INÍCIO -->
+<div class="pg on" id="pg-i">
+  <div class="inf w"><b>⚠️ Antes de ir:</b> Sem banco, farmácia nem posto de gasolina no vilarejo. Leve dinheiro em espécie. Abasteça antes da BR-101. TIM tem melhor sinal. Voltagem 110V.</div>
+  <div class="inf t"><b>Casa do Turista:</b> Rua Luiz Augusto Victer, 485 · Wi-Fi gratuito · mapas · reservas · aldeia.city · @aldeiacity</div>
+  <span class="sec">Como chegar</span>
+  <div class="g2">
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🚗</span><div class="nm">De carro</div><p class="ds">BR-101 km 214 sentido Casimiro — passe a entrada e faça retorno (fica à esquerda). 8km de terra. Carro baixo OK no seco.</p><div class="mt">~2h do Rio · GPS pode falhar nas trilhas</div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🚌</span><div class="nm">Ônibus + Van</div><p class="ds">Autoviação 1001 até Casimiro de Abreu. Vans saem do OUTRO LADO da pista — numa lanchonete, não da rodoviária! Grupos: "Caronas Aldeia Velha" no Facebook.</p><div class="mt">16km da rodoviária de Casimiro</div></div></div>
+  </div>
+  <span class="sec">Serviços — o que há e o que não há</span>
+  <div class="g3">
+    <div class="c"><div class="cb"><span class="ico">🏧</span><div class="nm">Banco / Caixa</div><div class="chips"><span class="chip r">Não disponível</span></div><p class="ds" style="font-size:10px;margin-top:5px">Mais próximo em Casimiro de Abreu (~40km) ou Silva Jardim (~30km)</p></div></div>
+    <div class="c"><div class="cb"><span class="ico">💊</span><div class="nm">Farmácia</div><div class="chips"><span class="chip r">Não disponível</span></div><p class="ds" style="font-size:10px;margin-top:5px">Leve kit básico de primeiros socorros</p></div></div>
+    <div class="c"><div class="cb"><span class="ico">⛽</span><div class="nm">Combustível</div><div class="chips"><span class="chip r">Não disponível</span></div><p class="ds" style="font-size:10px;margin-top:5px">Abasteça antes de entrar na estrada de terra</p></div></div>
+    <div class="c"><div class="cb"><span class="ico">📶</span><div class="nm">Sinal de celular</div><div class="chips"><span class="chip g">TIM — melhor cobertura</span></div></div></div>
+    <div class="c"><div class="cb"><span class="ico">🌐</span><div class="nm">Wi-Fi</div><div class="chips"><span class="chip g">Casa do Turista + pousadas</span></div></div></div>
+    <div class="c"><div class="cb"><span class="ico">🚑</span><div class="nm">Emergência</div><div class="chips"><span class="chip r">SAMU 192</span></div><p class="ds" style="font-size:10px;margin-top:5px">UPA mais próxima em Silva Jardim (~30km)</p></div></div>
+  </div>
+</div>
+
+<!-- CACHOEIRAS -->
+<div class="pg" id="pg-ca">
+  <div class="inf w"><b>Regra de ouro:</b> Nunca use sabonete, shampoo ou cremes nos rios e poços. Preserve as lagartas nas trilhas — um dia viram borboletas.</div>
+  <div class="g2">
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">💧</span><div class="nm">Andorinhas</div><div class="tg">Rio Aldeia Velha · 5km · 4 quedas · 19m</div><p class="ds">Trilha interpretativa 365m com bromélias e árvores centenárias. Acima: Poço do Diabo (9m de salto — só experientes, há pedras no fundo!). Restaurante Cheiro Verde no local.</p><div class="chips"><span class="chip a">R$10/pessoa</span><span class="chip g">Qua–Dom 8h–17h</span><span class="chip t">Verão todo dia</span></div><div class="mt">📞 (21) 98252-4011 · Rappel 25m: RicAdventure</div><a href="https://aldeia.city/aldeia-cadastros/cachoeira-das-andorinhas/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🌊</span><div class="nm">7 Quedas — RPPN Serra Grande</div><div class="tg">Rio Quarteís · guia obrigatório · 7 poços</div><p class="ds">Furna da Onça → Desfiladeiro do Sapo → Poço Feroz → Manso → Cobra Enroscada → Roca → Perereca → Poço Verde. Experiência de pintura com urucum na trilha!</p><div class="chips"><span class="chip a">R$35 · mín. 10</span><span class="chip g">Fernando Assis</span></div><div class="mt">📞 (21) 98222-1414 · saída 9h no Aldeia do Bambu</div><a href="https://aldeia.city/aldeia-cadastros/cachoeira-sete-quedas/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🌊</span><div class="nm">Escorrega — Sítio 3M</div><div class="tg">Rio Quarteís · 3 quedas · gratuita</div><p class="ds">Entrada gratuita! Bar no local. Alternativa premium sem custo — menos conhecida e igualmente bonita.</p><div class="chips"><span class="chip g">Gratuita!</span><span class="chip t">Bar no local</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🌊</span><div class="nm">Macharet</div><div class="tg">Rio Aldeia Velha · 1km além das Andorinhas</div><p class="ds">Sol o dia todo — ótima para crianças. Restaurante e banheiros. Mesma estrada segue 13km até o Encontro dos Rios em Lumiar.</p><div class="chips"><span class="chip a">~R$5</span><span class="chip t">Restaurante</span><span class="chip g">Crianças</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">💧</span><div class="nm">Poços Gratuitos da Vila</div><div class="tg">Rios Aldeia Velha & Quarteís · a pé</div><p class="ds">Rio AV: Ernesto, Bambuzal, Barranco. Rio Quarteís: Raiz, Surucucu, Ponte. Fazenda Surucucu: banho grátis a 10min a pé do centro.</p><div class="chips"><span class="chip g">Todos gratuitos</span><span class="chip t">A pé do centro</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--vermelho)"></div><div class="cb"><span class="ico">⚠️</span><div class="nm">Poço do Diabo</div><div class="tg">Acima das Andorinhas · 9m de salto</div><p class="ds">Pela direita da 1ª queda. Há pedras no fundo. Nunca sozinho. Converse com moradores antes de saltar.</p><div class="chips"><span class="chip r">Só experientes</span><span class="chip r">Pedras no fundo</span></div></div></div>
+  </div>
+</div>
+
+<!-- HOSPEDAGEM -->
+<div class="pg" id="pg-ho">
+  <div class="inf w"><b>Reserve com antecedência!</b> Rock Festival (Semana Santa) e Festival de Forró (junho) lotam o vilarejo meses antes.</div>
+  <div class="g2">
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🎋</span><div class="nm">Aldeia do Bambu</div><div class="tg">Camping & Chalés · R$60+</div><p class="ds">Pet friendly, piscina, rio, shows ao vivo, Wi-Fi, Pix, cartão. Ponto de saída das 7 Quedas (9h).</p><div class="chips"><span class="chip g">Pet</span><span class="chip g">Piscina</span><span class="chip t">Shows</span><span class="chip g">R$60+</span></div><a href="https://aldeia.city/aldeia-cadastros/aldeia-do-bambu/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🏡</span><div class="nm">Acácia Imperial</div><div class="tg">Hotel Fazenda · Estrada Macharet</div><p class="ds">Café da manhã estilo colonial com produtos regionais. Refeições típicas nos fins de semana. Piscina natural. Ótimo para famílias.</p><div class="chips"><span class="chip b">Café colonial</span><span class="chip t">Piscina</span><span class="chip g">Crianças</span></div><div class="mt">📞 (22) 98187-7351</div><a href="https://aldeia.city/aldeia-cadastros/pousada-acacia-imperial/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🌱</span><div class="nm">RPPN Bom Retiro</div><div class="tg">Ecofazenda · R$30/dia · km1 p/ Lumiar</div><p class="ds">Cozinha coletiva, banho de rio, plantio de mudas e colheita orgânica. A hospedagem mais sustentável do vilarejo.</p><div class="chips"><span class="chip g">R$30/dia</span><span class="chip t">Orgânico</span><span class="chip g">Sustentável</span></div><div class="mt">📞 (22) 98165-4565</div><a href="https://aldeia.city/aldeia-cadastros/rppn-fazenda-bom-retiro/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--dourado)"></div><div class="cb"><span class="ico">🏕️</span><div class="nm">Caminho das Andorinhas</div><div class="tg">Camping & Hostel · próximo às cachoeiras</div><p class="ds">Próximo à Cachoeira das Andorinhas. Boa base para explorar as cachoeiras sem se deslocar muito.</p><div class="chips"><span class="chip a">Camping</span><span class="chip a">Hostel</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🏠</span><div class="nm">Casa Caneco</div><div class="tg">Casa completa · Centro do vilarejo</div><p class="ds">Wi-Fi, churrasqueira, bikes para alugar, fogão a lenha, sinuca, totó. No coração de Aldeia Velha.</p><div class="chips"><span class="chip b">Bikes</span><span class="chip b">Wi-Fi</span><span class="chip b">Centro</span></div><div class="mt">📞 (21) 99620-0880</div><a href="https://aldeia.city/aldeia-cadastros/casa-caneco/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🏨</span><div class="nm">Pousada Beira Rio</div><div class="tg">R$400/casal FDS · Vista Rio Quarteís</div><p class="ds">Café da manhã incluso. Suíte com vista para o Rio Quarteís.</p><div class="chips"><span class="chip g">Café incluso</span><span class="chip g">Vista rio</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🏨</span><div class="nm">Pousada Estrela D'Alva</div><div class="tg">Pousada nova e bem avaliada</div><p class="ds">Opção mais recente no vilarejo com boas avaliações de hóspedes.</p><div class="chips"><span class="chip b">Nova</span><span class="chip b">Bem avaliada</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#3B6D11"></div><div class="cb"><span class="ico">⛺</span><div class="nm">Vô Batista Camping</div><div class="tg">Camping rústico</div><p class="ds">Simples e acolhedor perto das trilhas. Para quem quer natureza sem firula.</p><div class="chips"><span class="chip g">Rústico</span><span class="chip g">Simples</span></div></div></div>
+  </div>
+</div>
+
+<!-- GASTRONOMIA -->
+<div class="pg" id="pg-ga">
+  <div class="inf"><b>Rua Santana</b> concentra a maioria dos bares e restaurantes — tudo explorável a pé.</div>
+  <div class="g2">
+    <div class="c"><div class="cbar" style="background:#854F0B"></div><div class="cb"><span class="ico">🎵</span><div class="nm">Bar Montanhas d'Aldeia</div><div class="tg">Rua Santana · forró ao vivo FDS</div><p class="ds">O point dos fins de semana. Shows de forró e outros estilos — o mais animado do vilarejo.</p><div class="chips"><span class="chip a">Forró</span><span class="chip a">Shows FDS</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#854F0B"></div><div class="cb"><span class="ico">🍕</span><div class="nm">Pizzaria Bicho do Mato</div><div class="tg">Rua Santana · pizza de aipim única</div><p class="ds">Pizza artesanal de massa de aipim — criação única de Aldeia Velha. Ambiente tranquilo.</p><div class="chips"><span class="chip a">Pizza de aipim</span><span class="chip a">Artesanal</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🍺</span><div class="nm">Cervejaria Aldeia Velha</div><div class="tg">Serra Grande · 4 estilos artesanais</div><p class="ds">Hop Lager (355ml), Pale Ale, Stout c/ chocolate, Weiss de trigo. Pet, shows, Wi-Fi, Pix, Cadastur.</p><div class="chips"><span class="chip t">Artesanal</span><span class="chip t">Pet</span><span class="chip t">Shows</span></div><div class="mt">📞 (21) 96479-7126</div><a href="https://aldeia.city/aldeia-cadastros/cervejaria-aldeia-velha/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🍺</span><div class="nm">Cervejaria Salve Silva</div><div class="tg">Cerveja artesanal · shows regulares</div><p class="ds">Shows regulares nos fins de semana. Nanda se apresentou aqui em março/2026.</p><div class="chips"><span class="chip t">Artesanal</span><span class="chip t">Shows</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#3B6D11"></div><div class="cb"><span class="ico">🍽️</span><div class="nm">Restaurante Cheiro Verde</div><div class="tg">Andorinhas · 5km · custo baixo</div><p class="ds">Comida caipira rústica. Custo acessível. <b>Avise ao subir</b> para garantir almoço!</p><div class="chips"><span class="chip g">Custo baixo</span><span class="chip g">Caipira</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#854F0B"></div><div class="cb"><span class="ico">🍔</span><div class="nm">Beira Rio</div><div class="tg">Rest. · Camping · beira do rio</div><p class="ds">Hambúrguer Beira Rio 100% bovino artesanal. À beira do Rio Aldeia Velha.</p><div class="chips"><span class="chip a">Hambúrguer</span><span class="chip a">Artesanal</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#3B6D11"></div><div class="cb"><span class="ico">🎵</span><div class="nm">Bar Aldeia do Reggae</div><div class="tg">Rua Santana · reggae e forró</div><p class="ds">Shows de reggae e forró nos fins de semana. Alternativa animada da Rua Santana.</p><div class="chips"><span class="chip g">Reggae</span><span class="chip g">Shows</span></div></div></div>
+    <div class="c"><div class="cbar" style="background:#854F0B"></div><div class="cb"><span class="ico">🛒</span><div class="nm">Mercado Pai e Filho</div><div class="tg">Centro · produtos locais</div><p class="ds">Bananada Samuel sem açúcar, alimentos, bebidas e produtos artesanais locais.</p><div class="chips"><span class="chip a">Bananada</span><span class="chip a">Centro</span></div></div></div>
+  </div>
+  <div class="inf">🌿 <b>Palmito de pupunha</b> (21) 96479-7126 · 🍌 <b>Bananada Samuel</b> (22) 98119-0838 · 👜 <b>Artesanato Dalila</b> (22) 98124-9403 · 🧼 <b>Sabonetes Flor da Mata</b> (21) 98331-2619</div>
+</div>
+
+<!-- AVENTURA -->
+<div class="pg" id="pg-av">
+  <div class="g2">
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🐴</span><div class="nm">Passeio a Cavalo</div><div class="tg">Fácil · Família · 2h+</div><p class="ds">Cavalos dóceis por rios e trilhas da mata. Sem experiência prévia necessária.</p><div class="mt">💰 R$60/pessoa · Ailton Knupp (Facebook) · Jaiza: agendar antecipado</div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🚙</span><div class="nm">Jipe Off-Road</div><div class="tg">Andorinhas R$15 · Lumiar 13km</div><p class="ds">Andorinhas: R$15/pessoa (crianças -12 grátis). Passeios até o Encontro dos Rios em Lumiar.</p><div class="mt">📞 Aldeia Tour (22) 98163-0887 · Manu (22) 98112-5124</div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--dourado)"></div><div class="cb"><span class="ico">🧗</span><div class="nm">Rappel 25m com Negativo</div><div class="tg">Moderado-Pesado · Andorinhas</div><p class="ds">25m rente à rocha acompanhando toda a queda d'água. Equipamentos certificados.</p><div class="mt">RicAdventure · ricadventure.com.br · reservar 48h antes</div><a href="https://ricadventure.com.br" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--dourado)"></div><div class="cb"><span class="ico">🪂</span><div class="nm">Tirolesa de Mergulho</div><div class="tg">Moderado-Pesado · Andorinhas</div><p class="ds">Tirolesa que termina em mergulho na piscina natural. Adrenalina pura.</p><div class="mt">RicAdventure · reservar 48h antes</div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--verde)"></div><div class="cb"><span class="ico">🧒</span><div class="nm">Escalada Infantil</div><div class="tg">Fácil · Crianças · certificado</div><p class="ds">Parede adaptada para crianças com instrutores e equipamentos certificados.</p><div class="mt">RicAdventure · reservar 48h antes</div></div></div>
+    <div class="c"><div class="cbar" style="background:var(--vermelho)"></div><div class="cb"><span class="ico">🥾</span><div class="nm">Travessia Aldeia × Lumiar</div><div class="tg">Pesado · 38km · ~7h</div><p class="ds">38km de estrada de chão. Saída 6h–7h na Acácia Imperial. Opcional: rafting + almoço Claudir.</p><div class="chips"><span class="chip r">Guia obrig.</span><span class="chip r">Mín. 6</span></div><div class="mt">💰 R$50/pessoa · Vaiga (22) 98117-6337</div><a href="https://aldeia.city/aldeia-cadastros/travessia-aldeia-velha-lumiar/" target="_blank" class="btn-site">Ver no site ↗</a></div></div>
+    <div class="c"><div class="cbar" style="background:var(--azul)"></div><div class="cb"><span class="ico">🚣</span><div class="nm">Rafting — Encontro dos Rios</div><div class="tg">Moderado · Lumiar · Go Pro</div><p class="ds">Rafting no Encontro dos Rios com Lumiar Aventura. Vídeo Go Pro incluso.</p><div class="mt">Lumiar Aventura · ~R$120/pessoa</div></div></div>
+    <div class="c"><div class="cbar" style="background:#3B6D11"></div><div class="cb"><span class="ico">🚵</span><div class="nm">Mountain Bike</div><div class="tg">Moderado · trilhas de terra</div><p class="ds">Dezenas de trilhas pela mata. Casa Caneco aluga bikes para hóspedes.</p><div class="mt">📞 Casa Caneco (21) 99620-0880</div></div></div>
+  </div>
+</div>
+
+<!-- EVENTOS 2026 -->
+<div class="pg" id="pg-ev">
+  <div class="inf g"><b>Novidade 2026:</b> Festival Tradicionalidades — 2ª edição (17–19 abr). 29 atrações, 2 palcos, Jongo, Folia de Reis, Mineiro Pau, cultura Guarani e Cigana, Palco Eletrorgânico. Recanto da Aldeia Camping, Estrada Macharet.</div>
+  <div class="evl">
+    <div class="evr"><div class="evm">Fev</div><div><div class="evn">Carnaval de Rua</div><div class="evi">Ruas do vilarejo · blocos · tradição comunitária</div></div></div>
+    <div class="evr"><div class="evm">28/mar</div><div><div class="evn">Shows nas Cervejarias</div><div class="evi">Nanda (Salve Silva) · Cia do Rock (AV Cervejaria) · WM Ranch</div></div></div>
+    <div class="evr"><div class="evm">04/abr</div><div><div class="evn">Show Sertanejo — Bar Aldeia do Reggae</div><div class="evi">Bar Aldeia do Reggae</div></div></div>
+    <div class="evr"><div class="evm">Abr</div><div><div class="evn">Aldeia Rock Festival 🎸 ~25ª edição</div><div class="evi">Semana Santa · 4 dias · R$130 antecipado · camping + caneca · palco aberto · artesanato · oficinas · desde 2001</div></div></div>
+    <div class="evr"><div class="evm">17–19/abr</div><div><div class="evn">Festival Tradicionalidades 🆕 2ª edição</div><div class="evi">Recanto da Aldeia Camping · Estrada Macharet · 29 atrações · 2 palcos · Sex 17h–23h · Sáb 9h–2h · Dom 9h–0h</div></div></div>
+    <div class="evr"><div class="evm">18/abr</div><div><div class="evn">Pablo Vares — Pousada d'Aldeia</div><div class="evi">Compositor e multi-instrumentista · Semana Santa</div></div></div>
+    <div class="evr"><div class="evm">Jun</div><div><div class="evn">Festival de Forró 🎵 14ª edição</div><div class="evi">Recanto d'Aldeia · beira do rio · 600m das cachoeiras · 24+ shows · aulas de dança · DJs · desde 2009</div></div></div>
+    <div class="evr"><div class="evm">Jul</div><div><div class="evn">Festa Julina & Festival de Inverno</div><div class="evi">Organização comunitária + Prefeitura · forró · comidas típicas</div></div></div>
+    <div class="evr"><div class="evm">Ano todo</div><div><div class="evn">Shows regulares nos fins de semana</div><div class="evi">Bar Montanhas d'Aldeia · AV Cervejaria · Salve Silva · Bar Aldeia do Reggae</div></div></div>
+    <div class="evr"><div class="evm">27/dez</div><div><div class="evn">Réveillon no Recanto d'Aldeia 🎆</div><div class="evi">Beira do rio · virada em plena Mata Atlântica</div></div></div>
+  </div>
+  <div class="inf w"><b>Confirme sempre as datas:</b> aldeia.city/eventos-destaques · @aldeiacity · <a href="https://aldeia.city/eventos-destaques/" target="_blank" style="color:var(--verde)">Ver agenda completa ↗</a></div>
+</div>
+
+<!-- CLIMA -->
+<div class="pg" id="pg-cl">
+  <span class="sec">Selecione um mês</span>
+  <div class="mes-grid" id="mG"></div>
+  <div id="mD"></div>
+  <span class="sec">Precipitação mensal média</span>
+  <div id="cC" style="padding:4px 0"></div>
+  <div class="inf"><b>Temperatura anual:</b> 18–32°C, raramente abaixo de 15°C. Verão (dez–mar): quente e chuvoso, cachoeiras plenas. Inverno (jun–set): seco, melhor para observar fauna.</div>
+</div>
+
+<!-- GALERIA -->
+<div class="pg" id="pg-gl">
+  <span class="sec">Atrativos de Aldeia Velha</span>
+  <div class="gal">
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#E1F5EE"/><rect x="86" y="8" width="28" height="55" rx="6" fill="#5DCAA5"/><ellipse cx="100" cy="66" rx="38" ry="19" fill="#1D9E75" opacity=".5"/><path d="M68 38 Q100 54 132 38" fill="none" stroke="#085041" stroke-width="2"/><path d="M72 28 Q100 46 128 28" fill="none" stroke="#085041" stroke-width="1.2" opacity=".5"/><ellipse cx="100" cy="76" rx="28" ry="13" fill="#9FE1CB" opacity=".6"/></svg><div class="gcap"><div class="gcap-n">Cachoeira das Andorinhas</div><div class="gcap-s">4 quedas · 19m · R$10 entrada</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#E6F1FB"/><path d="M0 68 Q50 50 100 62 Q150 74 200 56 L200 110 L0 110Z" fill="#85B7EB" opacity=".5"/><path d="M0 78 Q50 62 100 72 Q150 82 200 68 L200 110 L0 110Z" fill="#378ADD" opacity=".3"/><ellipse cx="52" cy="44" rx="9" ry="27" fill="#5DCAA5" opacity=".7"/><ellipse cx="148" cy="40" rx="11" ry="31" fill="#1D9E75" opacity=".65"/><circle cx="100" cy="32" rx="14" fill="#FAC775" opacity=".5"/></svg><div class="gcap"><div class="gcap-n">Rios Cristalinos</div><div class="gcap-s">Rio Aldeia Velha & Rio Quarteís</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#EAF3DE"/><polygon points="20,100 100,10 180,100" fill="#3B6D11" opacity=".42"/><polygon points="0,108 80,22 160,108" fill="#639922" opacity=".36"/><polygon points="60,108 140,28 210,108" fill="#3B6D11" opacity=".36"/><circle cx="100" cy="14" r="7" fill="#EF9F27" opacity=".7"/></svg><div class="gcap"><div class="gcap-n">Serra do Mar</div><div class="gcap-s">Mata Atlântica · habitat do Mico</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#FAEEDA"/><rect x="22" y="38" width="156" height="48" rx="7" fill="#FAC775" opacity=".35"/><rect x="34" y="48" width="28" height="38" rx="4" fill="#EF9F27" opacity=".5"/><rect x="78" y="53" width="28" height="33" rx="4" fill="#EF9F27" opacity=".45"/><rect x="124" y="48" width="28" height="38" rx="4" fill="#EF9F27" opacity=".5"/><path d="M18 42 Q100 24 182 42" fill="none" stroke="#BA7517" stroke-width="2.2"/><circle cx="55" cy="42" r="4" fill="#BA7517"/><circle cx="100" cy="27" r="4" fill="#BA7517"/><circle cx="146" cy="42" r="4" fill="#BA7517"/></svg><div class="gcap"><div class="gcap-n">Rua Santana</div><div class="gcap-s">Bares · restaurantes · forró</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#EEEDFE"/><circle cx="60" cy="42" r="16" fill="#AFA9EC" opacity=".6"/><circle cx="140" cy="38" r="14" fill="#AFA9EC" opacity=".55"/><circle cx="100" cy="34" r="13" fill="#7F77DD" opacity=".55"/><path d="M60 42 Q100 58 140 38" fill="none" stroke="#534AB7" stroke-width="1.8"/><ellipse cx="100" cy="70" rx="50" ry="22" fill="#9FE1CB" opacity=".32"/></svg><div class="gcap"><div class="gcap-n">7 Quedas — RPPN Serra Grande</div><div class="gcap-s">7 poços com nomes únicos</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#E1F5EE"/><circle cx="100" cy="48" r="30" fill="#9FE1CB" opacity=".5"/><path d="M87 34 Q94 26 108 31 Q120 40 116 54 Q111 67 100 67 Q87 65 83 53 Q80 42 87 34Z" fill="#EF9F27" opacity=".78"/><circle cx="94" cy="44" r="3.5" fill="#BA7517" opacity=".7"/><circle cx="107" cy="41" r="3" fill="#BA7517" opacity=".6"/><path d="M88 54 Q100 62 112 54" fill="none" stroke="#633806" stroke-width="1.8" stroke-linecap="round"/></svg><div class="gcap"><div class="gcap-n">Mico-Leão-Dourado</div><div class="gcap-s">4.800 indivíduos · endêmico RJ</div></div></div>
+  </div>
+  <span class="sec">Produtos artesanais locais</span>
+  <div class="gal">
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#EAF3DE"/><rect x="84" y="14" width="32" height="64" rx="9" fill="#639922" opacity=".65"/><ellipse cx="100" cy="14" rx="20" ry="10" fill="#3B6D11" opacity=".7"/><rect x="92" y="76" width="16" height="7" rx="3" fill="#27500A" opacity=".55"/></svg><div class="gcap"><div class="gcap-n">Palmito de Pupunha</div><div class="gcap-s">(21) 96479-7126 · garrafa 600ml</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#FAEEDA"/><rect x="68" y="22" width="64" height="60" rx="11" fill="#FAC775" opacity=".7"/><ellipse cx="100" cy="22" rx="25" ry="11" fill="#EF9F27" opacity=".7"/><path d="M76 48 Q100 60 124 48" fill="none" stroke="#BA7517" stroke-width="1.8"/><path d="M78 64 Q100 76 122 64" fill="none" stroke="#BA7517" stroke-width="1.2"/></svg><div class="gcap"><div class="gcap-n">Cerveja Serra Grande</div><div class="gcap-s">4 estilos artesanais locais</div></div></div>
+    <div class="gcard"><svg viewBox="0 0 200 110" xmlns="http://www.w3.org/2000/svg"><rect width="200" height="110" fill="#E6F1FB"/><ellipse cx="100" cy="55" rx="52" ry="36" fill="#B5D4F4" opacity=".5"/><circle cx="78" cy="46" r="8" fill="#378ADD" opacity=".65"/><circle cx="120" cy="42" r="7" fill="#378ADD" opacity=".6"/><circle cx="100" cy="66" r="9" fill="#185FA5" opacity=".5"/></svg><div class="gcap"><div class="gcap-n">Bijuterias Tamara</div><div class="gcap-s">Materiais naturais · handmade</div></div></div>
+  </div>
+</div>
+
+<!-- ENTORNO -->
+<div class="pg" id="pg-en">
+  <span class="sec">Arredores de Aldeia Velha</span>
+  <div class="eg">
+    <div class="ec"><div class="ed">13km via Macharet</div><div class="en">Encontro dos Rios</div><p class="ep">Rio Bonito + Rio Macaé. Bar do Claudir, rafting (Lumiar Aventura). Ponto final do jipe e da Travessia de 38km.</p></div>
+    <div class="ec"><div class="ed">~40km</div><div class="en">Lumiar — Nova Friburgo</div><p class="ep">Vila serrana hippie. Cachoeiras, rafting, natureza. Fim da Travessia Aldeia × Lumiar.</p></div>
+    <div class="ec"><div class="ed">~40km</div><div class="en">Casimiro de Abreu</div><p class="ep">Banco, farmácia, supermercado, praias. Cidade natal do poeta Casimiro de Abreu.</p></div>
+    <div class="ec"><div class="ed">~40km</div><div class="en">Sana — Macaé</div><p class="ep">Vila hippie similar. Possível combinar ambas num fim de semana estendido.</p></div>
+    <div class="ec"><div class="ed">~30km de Silva Jardim</div><div class="en">Lagoa de Juturnaíba</div><p class="ep">43km², 8 espécies de peixes (tucunaré, robalo, traíra). Abastece 1,2 milhão de pessoas. O "lago medonho" dos Tamoios.</p></div>
+    <div class="ec"><div class="ed">BR-101 km 214 — mesma entrada</div><div class="en">Parque Ecológico do Mico</div><p class="ep">RPPN criada em 2024 (151ha). Torre da Restauração Ecológica, trilhas e mirante. Aberto ao público.</p></div>
+    <div class="ec"><div class="ed">~30km</div><div class="en">Silva Jardim — Sede</div><p class="ep">Igreja N. Sra. da Lapa, CCC, Casa de Zezé Macedo. Banco e farmácia aqui.</p></div>
+    <div class="ec"><div class="ed">~90km</div><div class="en">Região dos Lagos</div><p class="ep">Cabo Frio, Búzios, Arraial. A mesma água que nasce em Aldeia Velha abastece essas praias.</p></div>
+  </div>
+</div>
+
+<!-- TURISMO CONSCIENTE -->
+<div class="pg" id="pg-co">
+  <div class="inf t"><b>Aldeia Velha é um modelo de turismo comunitário sustentável.</b> Cada visita consciente preserva a natureza, fortalece a economia local e mantém viva a cultura das três raízes — indígena, africana e europeia.</div>
+  <div class="inf" style="padding:12px 14px">
+    <div class="rg"><div class="rgi">🌊</div><div><div class="rgt">Nunca use sabonete nos rios</div><p class="rgp">Os poços são ecossistemas com fauna aquática delicada. Nem produtos "naturais" — afetam o equilíbrio.</p></div></div>
+    <div class="rg"><div class="rgi">🗑️</div><div><div class="rgt">Leve seu lixo embora</div><p class="rgp">Nas trilhas e cachoeiras não há coleta intensiva. O que você leva, você traz de volta.</p></div></div>
+    <div class="rg"><div class="rgi">🦋</div><div><div class="rgt">Preserve as lagartas e a fauna</div><p class="rgp">Lagartas nas trilhas viram borboletas. Caminhe com cuidado pela mata.</p></div></div>
+    <div class="rg"><div class="rgi">🏪</div><div><div class="rgt">Compre sempre de produtores locais</div><p class="rgp">Palmito, bananada, cerveja Serra Grande, artesanato Dalila — cada compra fica na comunidade.</p></div></div>
+    <div class="rg"><div class="rgi">🤫</div><div><div class="rgt">Respeite o ritmo do vilarejo</div><p class="rgp">~900 habitantes. Barulho excessivo e desrespeito aos moradores destroem o que torna Aldeia Velha especial.</p></div></div>
+    <div class="rg"><div class="rgi">🌱</div><div><div class="rgt">Contrate guias e serviços locais</div><p class="rgp">Fernando, Vaiga, Ailton, Jaiza, Aldeia Tour — cada contratação sustenta uma família da comunidade.</p></div></div>
+    <div class="rg"><div class="rgi">🌡️</div><div><div class="rgt">Evite trilhas em chuva intensa</div><p class="rgp">Risco de deslizamentos. Rios podem subir rapidamente. Consulte moradores antes de sair.</p></div></div>
+    <div class="rg"><div class="rgi">📸</div><div><div class="rgt">Não divulgue locais secretos sem permissão</div><p class="rgp">Locais remotos precisam de proteção. Pergunte aos moradores antes de postar coordenadas.</p></div></div>
+  </div>
+</div>
+
+<!-- CONTATOS -->
+<div class="pg" id="pg-ct">
+  <input class="sb" type="text" placeholder="Buscar contato... (ex: rappel, cavalo, pousada, cerveja, trilha)" oninput="F(this.value)">
+  <div id="no-r" style="display:none;font-size:12px;color:var(--txt3);padding:10px 0;text-align:center">Nenhum resultado encontrado.</div>
+  <div class="hg" id="hg-g"><span class="sec" style="margin-top:0">Guias & Passeios</span></div>
+  <div class="cgrid" id="g-g">
+    <div class="cc" data-k="guia trilha lumiar 38km vaiga travessia"><div class="cc-c">Guia · Travessia</div><div class="cc-n">Vaiga Rodrigues</div><div class="cc-i">(22) 98117-6337<br>Aldeia×Lumiar · R$50 · Mín.6</div></div>
+    <div class="cc" data-k="guia 7 quedas fernando cachoeira rppn sete"><div class="cc-c">Guia · 7 Quedas</div><div class="cc-n">Fernando Assis</div><div class="cc-i">(21) 98222-1414<br>R$35 · Mín.10 · 9h Bambu</div></div>
+    <div class="cc" data-k="cavalo passeio ailton família"><div class="cc-c">Passeio a Cavalo</div><div class="cc-n">Ailton Knupp</div><div class="cc-i">Facebook: aluguel cavalos Ailton<br>R$60 · 2h ou mais</div></div>
+    <div class="cc" data-k="cavalo passeio jaiza calango andorinhas"><div class="cc-c">Passeio a Cavalo</div><div class="cc-n">Jaiza — Calango's Adventure</div><div class="cc-i">Agendar antecipado<br>~R$60</div></div>
+    <div class="cc" data-k="jipe 4x4 aldeia tour andorinhas lumiar off-road"><div class="cc-c">Jipe</div><div class="cc-n">Aldeia Tour</div><div class="cc-i">(22) 98163-0887<br>Andorinhas R$15 · Lumiar</div></div>
+    <div class="cc" data-k="jipe manu andorinhas lumiar 4x4"><div class="cc-c">Jipe</div><div class="cc-n">Jipe do Manu</div><div class="cc-i">(22) 98112-5124<br>Andorinhas & Lumiar</div></div>
+    <div class="cc" data-k="rappel tirolesa escalada ricadventure radical aventura"><div class="cc-c">Rappel · Tirolesa · Escalada</div><div class="cc-n">RicAdventure</div><div class="cc-i">ricadventure.com.br<br>Reservar 48h antes</div></div>
+    <div class="cc" data-k="rafting lumiar encontro rios go pro aventura"><div class="cc-c">Rafting</div><div class="cc-n">Lumiar Aventura</div><div class="cc-i">Lumiar, Nova Friburgo<br>~R$120 · Go Pro incluso</div></div>
+    <div class="cc" data-k="andorinhas cachoeira ingresso telefone horario"><div class="cc-c">Cachoeira · Ingresso</div><div class="cc-n">Andorinhas</div><div class="cc-i">(21) 98252-4011<br>Qua–Dom 8h–17h · R$10</div></div>
+  </div>
+  <div class="hg" id="hg-h"><span class="sec">Hospedagem</span></div>
+  <div class="cgrid" id="g-h">
+    <div class="cc" data-k="bambu camping chalé pousada piscina pet shows"><div class="cc-c">Camping & Chalés</div><div class="cc-n">Aldeia do Bambu</div><div class="cc-i">Pet · Piscina · Shows<br>@aldeia.dobambu</div></div>
+    <div class="cc" data-k="acácia imperial hotel fazenda piscina café crianças colonial"><div class="cc-c">Hotel Fazenda</div><div class="cc-n">Acácia Imperial</div><div class="cc-i">(22) 98187-7351<br>Café colonial · Piscina natural</div></div>
+    <div class="cc" data-k="bom retiro rppn orgânico sustentável ecofazenda camping"><div class="cc-c">Ecofazenda</div><div class="cc-n">RPPN Bom Retiro</div><div class="cc-i">(22) 98165-4565<br>R$30/dia · Orgânico</div></div>
+    <div class="cc" data-k="caneco casa temporada bikes wi-fi churrasqueira centro"><div class="cc-c">Casa de Temporada</div><div class="cc-n">Casa Caneco</div><div class="cc-i">(21) 99620-0880<br>Bikes · Wi-Fi · Churrasqueira</div></div>
+    <div class="cc" data-k="beira rio pousada café vista restaurante"><div class="cc-c">Pousada</div><div class="cc-n">Pousada Beira Rio</div><div class="cc-i">R$400/casal FDS<br>Café incluso · Vista rio</div></div>
+    <div class="cc" data-k="pousada estrela dalva nova bem avaliada"><div class="cc-c">Pousada</div><div class="cc-n">Pousada Estrela D'Alva</div><div class="cc-i">Nova e bem avaliada<br>Centro de Aldeia Velha</div></div>
+  </div>
+  <div class="hg" id="hg-p"><span class="sec">Produtos Locais</span></div>
+  <div class="cgrid" id="g-p">
+    <div class="cc" data-k="palmito pupunha orgânico produto local gastronomia"><div class="cc-c">Orgânico</div><div class="cc-n">Palmito de Pupunha</div><div class="cc-i">(21) 96479-7126<br>600ml · Pronta entrega</div></div>
+    <div class="cc" data-k="bananada samuel doce natural mercado sem açúcar"><div class="cc-c">Agricultura Familiar</div><div class="cc-n">Bananada Boa Esperança</div><div class="cc-i">Samuel (22) 98119-0838<br>Mercado Pai e Filho</div></div>
+    <div class="cc" data-k="cerveja serra grande artesanal lager pale stout weiss hop"><div class="cc-c">Cerveja Artesanal</div><div class="cc-n">Cerveja Serra Grande</div><div class="cc-i">(21) 96479-7126<br>4 estilos · 355ml e 600ml</div></div>
+    <div class="cc" data-k="sabonete flor da mata natural óleos essenciais artesanal"><div class="cc-c">Natural</div><div class="cc-n">Sabonetes Flor da Mata</div><div class="cc-i">(21) 9 8331-2619<br>Óleos essenciais</div></div>
+    <div class="cc" data-k="artesanato dalila souvenir camisas chaveiros bolsas viseiras"><div class="cc-c">Artesanato</div><div class="cc-n">Artesanato Dalila</div><div class="cc-i">(22) 98124-9403<br>Rua Santana · ao lado da Padaria</div></div>
+    <div class="cc" data-k="bijuteria tamara colares brincos pulseiras natural handmade"><div class="cc-c">Bijuteria</div><div class="cc-n">Bijuterias Tamara</div><div class="cc-i">(22) 98142-3035<br>Centro · Materiais naturais</div></div>
+  </div>
+  <div class="hg" id="hg-e"><span class="sec">Portais & Emergência</span></div>
+  <div class="cgrid" id="g-e">
+    <div class="cc" data-k="portal aldeia city turismo casa turista wi-fi mapas"><div class="cc-c">Portal Oficial</div><div class="cc-n">aldeia.city</div><div class="cc-i">R. Luiz Augusto Victer, 485<br>Wi-Fi · mapas · reservas</div><a href="https://aldeia.city" target="_blank" class="btn-site" style="margin-top:6px">Acessar site ↗</a></div>
+    <div class="cc" data-k="ypuca cultura memória história ecomuseu patrimônio"><div class="cc-c">Ponto de Cultura</div><div class="cc-n">Ypuca</div><div class="cc-i">ypuca.org<br>Ponto de Cultura 2024</div><a href="https://ypuca.org" target="_blank" class="btn-site" style="margin-top:6px">Acessar site ↗</a></div>
+    <div class="cc" data-k="samu emergência saúde upa hospital socorro">  <div class="cc-c">Emergência</div><div class="cc-n">SAMU</div><div class="cc-i">192<br>UPA: Silva Jardim (~30km)</div></div>
+  </div>
+</div>
+
+<!-- PLANNER -->
+<div class="pg" id="pg-pl">
+  <div class="pr">
+    <span style="font-size:12px;color:var(--txt2)" id="pMsg">Marque o que já planejou</span>
+    <div class="pb"><div class="pf" id="pF" style="width:0%"></div></div>
+    <span class="pt" id="pT">0%</span>
+    <button class="rst" onclick="rP()">↺ reset</button>
+  </div>
+  <div id="pW"></div>
+</div>
+
+<!-- GUIA IA -->
+<div class="pg" id="pg-ia">
+  <div class="ia-box">
+    <div class="ia-msgs" id="iM">
+      <div class="msg b">Olá! Sou o guia de Aldeia Velha com IA. Posso responder sobre cachoeiras, hospedagem, como chegar, história, fauna, eventos 2026 e qualquer dúvida sobre o vilarejo!</div>
+    </div>
+    <div class="sugs">
+      <button class="sug" onclick="sg(this)">Melhor época para ir?</button>
+      <button class="sug" onclick="sg(this)">O que fazer com crianças?</button>
+      <button class="sug" onclick="sg(this)">Como chegar sem carro?</button>
+      <button class="sug" onclick="sg(this)">Roteiro para fim de semana</button>
+      <button class="sug" onclick="sg(this)">Festivais de abril 2026</button>
+      <button class="sug" onclick="sg(this)">Conta a história do vilarejo</button>
+    </div>
+    <div class="ia-r">
+      <input class="ia-inp" id="iI" type="text" placeholder="Pergunte sobre Aldeia Velha..." onkeydown="if(event.key==='Enter')E()">
+      <button class="ia-btn" id="iB" onclick="E()">Enviar ↗</button>
+    </div>
+  </div>
+  <div class="inf" style="margin-top:12px;font-size:11px">O guia usa IA (Claude) e precisa de conexão com internet. Os dados são baseados em pesquisas reais sobre Aldeia Velha até abril de 2026.</div>
+</div>
+
+<script>
+const SYS=`Você é o guia turístico especialista de Aldeia Velha, distrito de Silva Jardim (RJ). Responda em português, de forma amigável e concisa. Use estes dados:
+LOCAL: Capital Ecoturismo RJ. 135km Rio ~2h. BR-101 km214 8km terra. Fundada 1748 padre italiano Francesco Maria Táli com índios Guarulhos. TIM melhor sinal. 110V. SEM banco/farmácia/posto no vilarejo.
+CACHOEIRAS: Andorinhas (4 quedas 19m R$10 Qua-Dom 8h-17h verão todo dia rappel 25m Poço Diabo 9m só experientes (21)98252-4011 Rest Cheiro Verde). 7 Quedas RPPN (Fernando Assis (21)98222-1414 R$35 mín10 9h Bambu Furna Onça Desfiladeiro Sapo Poço Feroz Manso Cobra Enroscada Roca Perereca Poço Verde urucum na trilha). Escorrega Sítio 3M (grátis 3 quedas bar). Macharet (~R$5 sol crianças). Poços grátis: Ernesto Bambuzal Barranco Raiz Surucucu Ponte. Fazenda Surucucu 10min grátis.
+GUIAS: Vaiga (22)98117-6337 Aldeia×Lumiar 38km R$50 mín6 saída 6h-7h Acácia Imperial. Fernando Assis 7quedas. Ailton Knupp cavalo R$60. Jaiza Calango's cavalo. Aldeia Tour (22)98163-0887 jipe R$15 Andorinhas. RicAdventure rappel/tirolesa/escalada 48h. Lumiar Aventura rafting ~R$120 Go Pro.
+HOSPEDAGEM: Bambu pet piscina shows R$60+. Acácia (22)98187-7351 café colonial piscina crianças. RPPN Bom Retiro (22)98165-4565 R$30/dia orgânico. Casa Caneco (21)99620-0880 bikes wi-fi. Beira Rio R$400 casal FDS café. Estrela D'Alva nova. Vô Batista rústico.
+GASTRONOMIA: Rua Santana: Bar Montanhas (forró shows), Bicho do Mato (pizza aipim única!), Cervejaria AV Serra Grande 4 estilos pet Pix shows, Salve Silva artesanal shows, Bar Reggae, Cheiro Verde Andorinhas avisar ao subir. Beira Rio hambúrguer. Palmito (21)96479-7126. Bananada Samuel (22)98119-0838. Artesanato Dalila (22)98124-9403.
+EVENTOS 2026: Carnaval fev. Shows 28mar. Reggae Sertanejo 04abr. Aldeia Rock Festival Semana Santa abr (desde 2001 4 dias R$130 camp+caneca palco aberto oficinas artesanato). Festival Tradicionalidades 17-19abr 2ª edição 29 atrações 2 palcos Jongo Folia de Reis Mineiro Pau Guarani Cigana Palco Eletrorgânico Recanto da Aldeia Camping. Pablo Vares 18abr. Forró jun 14ª edição desde 2009 Recanto d'Aldeia 24+shows aulas dança. Festa Julina jul organização comunitária+Prefeitura. Réveillon 27dez Recanto d'Aldeia.
+HISTÓRIA: 1748 padre Táli+Guarulhos. 1761 colonos suíços/alemães Marquês de Pombal. XVII-XIX rota ouro contrabando maior entreposto 3x. 1801 epidemias. 1888 ferrovia Indaiaçu. 1990 Lei944 nome Aldeia Velha. 2024 Ypuca Ponto de Cultura Ecomuseu. Pai Casimiro de Abreu tinha terras em SJ. Antônio da SJ morreu Vesúvio 1891.
+BIODIVERSIDADE: 4800 micos (de 200 nos 70s). 275 aves. Maior mariposa mundo 30cm. Rebio Poço das Antas 1ª do Brasil 1974 5052ha BR-101 km214. Parque Mico 2024 151ha Torre Restauração trilhas mirante aberto público.
+CLIMA: 18-32°C. Verão dez-mar chuvoso cachoeiras plenas. Inverno jun-set seco melhor fauna. Março 214mm pico chuvas.
+Seja conciso. Dê telefones e preços quando disponíveis. Não invente dados.`;
+
+let hist=[],busy=false;
+async function E(){
+  if(busy)return;
+  const inp=document.getElementById('iI');
+  const msg=inp.value.trim();if(!msg)return;
+  inp.value='';AM(msg,'u');hist.push({role:'user',content:msg});
+  busy=true;document.getElementById('iB').disabled=true;
+  const ld=AM('Pensando...','b ld');
+  try{
+    const r=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:1000,system:SYS,messages:hist})});
+    const d=await r.json();ld.remove();
+    const rep=d.content?.map(c=>c.text||'').join('\n').trim()||'Tente novamente.';
+    AM(rep,'b');hist.push({role:'assistant',content:rep});
+    if(hist.length>20)hist=hist.slice(-20);
+  }catch(e){ld.remove();AM('Erro de conexão. Verifique sua internet e tente novamente.','b');}
+  busy=false;document.getElementById('iB').disabled=false;
+}
+function AM(t,c){const d=document.getElementById('iM'),m=document.createElement('div');m.className='msg '+c;m.textContent=t;d.appendChild(m);d.scrollTop=d.scrollHeight;return m;}
+function sg(b){document.getElementById('iI').value=b.textContent;E();}
+function P(n,b){
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+n).classList.add('on');
+  if(b)b.classList.add('on');
+  // sincroniza drawer
+  document.querySelectorAll('.dnb').forEach(x=>x.classList.toggle('on',x.dataset.pg===n));
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleDrawer(){
+  const d=document.getElementById('drawer'),o=document.getElementById('dOverlay'),btn=document.getElementById('hbgBtn');
+  const op=d.classList.toggle('open');
+  o.classList.toggle('open',op);
+  btn.classList.toggle('open',op);
+  document.body.style.overflow=op?'hidden':'';
+}
+function closeDrawer(){
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('dOverlay').classList.remove('open');
+  document.getElementById('hbgBtn').classList.remove('open');
+  document.body.style.overflow='';
+}
+function DP(n,b){
+  // item do drawer clicado
+  document.querySelectorAll('.dnb').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  closeDrawer();
+  // ativa a página e sincroniza tabs desktop
+  document.querySelectorAll('.pg').forEach(p=>p.classList.remove('on'));
+  document.querySelectorAll('.nb').forEach(x=>x.classList.remove('on'));
+  document.getElementById('pg-'+n).classList.add('on');
+  const tab=document.querySelector(`.nb[onclick="P('${n}',this)"]`);
+  if(tab)tab.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function F(q){
+  q=q.toLowerCase().trim();let tot=0;
+  ['g','h','p','e'].forEach(s=>{
+    const gr=document.getElementById('g-'+s),hd=document.getElementById('hg-'+s);
+    const its=gr.querySelectorAll('.cc');let v=0;
+    its.forEach(it=>{const m=!q||it.dataset.k.includes(q)||it.textContent.toLowerCase().includes(q);it.style.display=m?'':'none';if(m)v++;});
+    tot+=v;gr.style.display=v?'':'none';hd.style.display=v?'':'none';
+  });
+  document.getElementById('no-r').style.display=tot===0?'block':'none';
+}
+const MS=[
+  {n:'Jan',i:'☀️',mx:32,mn:22,c:180,co:'#E24B4A',d:'Verão pleno. Andorinhas aberta todo dia. Cachoeiras no máximo. Pancadas fortes no fim da tarde.',a:'Andorinhas todo dia · Carnaval se aproxima · Reserve muito antes'},
+  {n:'Fev',i:'☀️',mx:31,mn:22,c:174,co:'#E24B4A',d:'Carnaval de rua pelo vilarejo. Calor intenso, chuvas frequentes.',a:'Carnaval de rua · Andorinhas todo dia · Movimento intenso'},
+  {n:'Mar',i:'🌦️',mx:30,mn:21,c:214,co:'#E24B4A',d:'Pico de chuvas do ano (214mm). Andorinhas até 4ª Cinzas abre todo dia.',a:'Chuvas intensas · Estrada pode enlamear · Lona para a barraca'},
+  {n:'Abr',i:'🌤️',mx:28,mn:19,c:90,co:'#1D9E75',d:'Excelente! Rock Festival na Semana Santa + Festival Tradicionalidades 17-19/abr. Chuvas diminuindo.',a:'Rock Festival + Tradicionalidades · Clima equilibrado · Muito animado'},
+  {n:'Mai',i:'🌤️',mx:27,mn:18,c:55,co:'#1D9E75',d:'Um dos melhores meses. Temperatura amena, pouca chuva, vilarejo tranquilo.',a:'Clima perfeito · Fauna visível · Trilhas ótimas · Tranquilo'},
+  {n:'Jun',i:'☀️',mx:25,mn:17,c:30,co:'#1D9E75',d:'Festival de Forró. Início da estiagem. Céu limpo por dias. Excelente para fauna.',a:'Festival de Forró · Birdwatching · Trilhas secas · Céu limpo'},
+  {n:'Jul',i:'☀️',mx:24,mn:16,c:25,co:'#1D9E75',d:'O mais fresco do ano. Festa Julina. Melhor época para observar animais.',a:'Festa Julina · Melhor para fauna · Céu limpo · Fresco'},
+  {n:'Ago',i:'☀️',mx:25,mn:17,c:28,co:'#1D9E75',d:'Estiagem plena. Vegetação mais aberta — o melhor mês para birdwatching.',a:'Melhor para birdwatching · Estiagem total · Poucos turistas'},
+  {n:'Set',i:'🌤️',mx:27,mn:18,c:55,co:'#1D9E75',d:'Fim da estiagem. Clima ainda ótimo, poucos turistas.',a:'Clima ótimo · Menos turistas · Fauna visível · Tranquilo'},
+  {n:'Out',i:'🌦️',mx:29,mn:20,c:100,co:'#EF9F27',d:'Natureza reverdecendo com as primeiras chuvas. Pré-temporada.',a:'Vegetação renovada · Rios enchendo · Pré-temporada'},
+  {n:'Nov',i:'🌦️',mx:30,mn:21,c:130,co:'#EF9F27',d:'Calor crescente e chuvas frequentes. Cachoeiras enchendo.',a:'Cachoeiras enchendo · Chuvas à tarde · Pré-temporada'},
+  {n:'Dez',i:'☀️',mx:32,mn:22,c:165,co:'#E24B4A',d:'Alta temporada. Andorinhas abre todo dia. Réveillon no Recanto (27/dez).',a:'Réveillon 27/dez · Andorinhas todo dia · Reserve muito antes'},
+];
+const NM=['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+let mA=new Date().getMonth();
+function buildClima(){
+  const gr=document.getElementById('mG');
+  MS.forEach((m,i)=>{
+    const b=document.createElement('div');
+    b.className='mb'+(i===mA?' on':'');
+    b.innerHTML=`<span class="mb-n">${m.n}</span><span class="mb-i">${m.i}</span><span class="mb-t">${m.mx}°</span>`;
+    b.onclick=()=>{document.querySelectorAll('.mb').forEach(x=>x.classList.remove('on'));b.classList.add('on');mA=i;showMes();};
+    gr.appendChild(b);
+  });
+  const cc=document.getElementById('cC');const mx=214;
+  MS.forEach(m=>{
+    const row=document.createElement('div');row.className='cb2';
+    row.innerHTML=`<span class="cb2-n">${m.n}</span><div class="cb2-t"><div class="cb2-f" style="width:${Math.round(m.c/mx*100)}%;background:${m.co}"></div></div><span class="cb2-v">${m.c}mm</span>`;
+    cc.appendChild(row);
+  });
+  showMes();
+}
+function showMes(){
+  const m=MS[mA];
+  document.getElementById('mD').innerHTML=`
+    <div class="md">
+      <div class="md-h"><span class="md-i">${m.i}</span><div><div class="md-nm">${NM[mA]}</div><div class="md-sub">Aldeia Velha, Silva Jardim · RJ</div></div></div>
+      <div class="md-g">
+        <div class="mds"><span class="mds-v" style="color:#E24B4A">${m.mx}°C</span><span class="mds-l">Máxima</span></div>
+        <div class="mds"><span class="mds-v" style="color:#185FA5">${m.mn}°C</span><span class="mds-l">Mínima</span></div>
+        <div class="mds"><span class="mds-v" style="color:#378ADD">${m.c}mm</span><span class="mds-l">Chuva média</span></div>
+      </div>
+      <p class="md-d">${m.d}</p>
+      <p class="md-d" style="margin-top:8px"><strong>Atividades:</strong> ${m.a}</p>
+    </div>`;
+}
+const PS=[
+  {id:'a',t:'Antes de partir',items:[
+    {t:'Verificar horário das Andorinhas',s:'Qua–Dom 8h–17h · verão todo dia · (21) 98252-4011'},
+    {t:'Reservar 7 Quedas — Fernando Assis',s:'(21) 98222-1414 · mín.10 pessoas · R$35 · saída 9h Bambu'},
+    {t:'Reservar passeio a cavalo',s:'Ailton Knupp (Facebook) ou Jaiza do Calango\'s Adventure'},
+    {t:'Baixar mapas offline',s:'Google Maps / Maps.me · Silva Jardim e Aldeia Velha'},
+    {t:'Sacar dinheiro em espécie',s:'Sem banco no vilarejo · Casimiro tem caixa (~40km)'},
+    {t:'Montar kit: repelente, protetor solar, band-aids',s:'Sem farmácia no vilarejo — leve o essencial'},
+    {t:'Abastecer antes da entrada na BR-101',s:'Sem posto de gasolina em Aldeia Velha'},
+    {t:'Reservar hospedagem com antecedência',s:'Festivais e feriados lotam o vilarejo meses antes'},
+  ]},
+  {id:'c',t:'Cachoeiras & Natureza',items:[
+    {t:'Cachoeira das Andorinhas',s:'R$10 · 4 quedas · trilha 365m · Rest. Cheiro Verde'},
+    {t:'7 Quedas — RPPN Serra Grande',s:'R$35 · urucum na trilha · saída 9h no Aldeia do Bambu'},
+    {t:'Escorrega — Sítio 3M',s:'Gratuita! 3 quedas · bar no local'},
+    {t:'Cachoeira do Macharet',s:'~R$5 · sol o dia todo · restaurante · crianças'},
+    {t:'Poços gratuitos da vila',s:'Ernesto, Bambuzal, Raiz — a pé do centro'},
+    {t:'Banho na Fazenda Surucucu',s:'Gratuito · 10min a pé do centro'},
+  ]},
+  {id:'g',t:'Gastronomia',items:[
+    {t:'Pizza de aipim no Bicho do Mato',s:'Criação única de Aldeia Velha'},
+    {t:'Degustação Cerveja Serra Grande (4 estilos)',s:'Hop Lager · Pale Ale · Stout c/ chocolate · Weiss'},
+    {t:'Palmito de pupunha fresco',s:'(21) 96479-7126 · o destaque gastronômico local'},
+    {t:'Show de forró no Bar Montanhas d\'Aldeia',s:'Fins de semana à noite · Rua Santana'},
+    {t:'Almoço no Cheiro Verde nas Andorinhas',s:'Avisar ao subir para garantir mesa!'},
+  ]},
+  {id:'cp',t:'Compras para levar',items:[
+    {t:'Palmito de pupunha',s:'(21) 96479-7126 · garrafa 600ml'},
+    {t:'Bananada Sítio Boa Esperança (sem açúcar)',s:'Samuel (22) 98119-0838 · Mercado Pai e Filho'},
+    {t:'Cerveja Serra Grande (caixa)',s:'(21) 96479-7126 · 4 estilos disponíveis'},
+    {t:'Artesanato — Loja Dalila',s:'(22) 98124-9403 · Rua Santana, ao lado da Padaria'},
+    {t:'Sabonetes Ateliê Flor da Mata',s:'(21) 9 8331-2619 · óleos essenciais'},
+    {t:'Bijuterias Tamara',s:'(22) 98142-3035 · materiais naturais · handmade'},
+  ]},
+];
+let ps={};
+function buildPlan(){
+  const w=document.getElementById('pW');
+  PS.forEach(sec=>{
+    const d=document.createElement('div');d.style.marginBottom='13px';
+    d.innerHTML=`<div class="stit">${sec.t}</div>`;w.appendChild(d);
+    sec.items.forEach((item,i)=>{
+      const id=sec.id+'_'+i;ps[id]=false;
+      const el=document.createElement('div');el.className='chk';el.id='ci-'+id;
+      el.innerHTML=`<div class="cbox" id="cb-${id}"></div><div class="ct">${item.t}<span class="cs">${item.s}</span></div>`;
+      el.onclick=()=>tC(id);d.appendChild(el);
+    });
+  });uP();
+}
+function tC(id){ps[id]=!ps[id];document.getElementById('ci-'+id).classList.toggle('done',ps[id]);document.getElementById('cb-'+id).textContent=ps[id]?'✓':'';uP();}
+function uP(){
+  const tot=Object.keys(ps).length,done=Object.values(ps).filter(Boolean).length,pct=Math.round(done/tot*100);
+  document.getElementById('pF').style.width=pct+'%';
+  document.getElementById('pT').textContent=pct+'%';
+  document.getElementById('pMsg').textContent=done===tot&&tot>0?'Tudo planejado! Bora pra Aldeia Velha 🌿':`${done} de ${tot} itens planejados`;
+}
+function rP(){Object.keys(ps).forEach(id=>{ps[id]=false;document.getElementById('ci-'+id).classList.remove('done');document.getElementById('cb-'+id).textContent='';});uP();}
+async function loadClima(){
+  try{
+    const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=-22.4869&longitude=-42.4236&current=temperature_2m,weathercode&timezone=America%2FSao_Paulo');
+    const d=await r.json(),c=d.current,wc=c.weathercode;
+    const ic={0:'☀️',1:'🌤️',2:'⛅',3:'☁️',45:'🌫️',51:'🌦️',53:'🌦️',61:'🌧️',63:'🌧️',65:'🌧️',80:'🌦️',95:'⛈️'};
+    const de={0:'céu limpo',1:'predominantemente limpo',2:'parcialmente nublado',3:'nublado',45:'névoa',51:'garoa',61:'chuva leve',63:'chuva',65:'chuva forte',80:'chuva passageira',95:'tempestade'};
+    document.getElementById('cIco').textContent=ic[wc]||'🌤️';
+    document.getElementById('cT').textContent=Math.round(c.temperature_2m)+'°C';
+    document.getElementById('cD').textContent=(de[wc]||'')+' · Aldeia Velha';
+  }catch(e){document.getElementById('cD').textContent='Aldeia Velha, RJ';}
+}
+buildClima();buildPlan();loadClima();
+</script>
+<!-- Capacitor Bridge para funcionalidades nativas Android -->
+<script>
+// Abre links externos no navegador do sistema (não dentro do WebView)
+document.addEventListener('DOMContentLoaded', function() {
+  // Intercepta cliques em links externos
+  document.querySelectorAll('a[target="_blank"]').forEach(function(link) {
+    link.addEventListener('click', function(e) {
+      var href = this.getAttribute('href');
+      if (href && (href.startsWith('http://') || href.startsWith('https://'))) {
+        // No Capacitor, window.open abre no browser externo
+        if (window.Capacitor && window.Capacitor.isNativePlatform()) {
+          e.preventDefault();
+          window.open(href, '_system');
+        }
+      }
+    });
+  });
+  // Previne duplo-tap zoom em botões (comportamento mobile nativo)
+  var lastTouchEnd = 0;
+  document.addEventListener('touchend', function(e) {
+    var now = Date.now();
+    if (now - lastTouchEnd <= 300) { e.preventDefault(); }
+    lastTouchEnd = now;
+  }, { passive: false });
+});
+</script>
+<!-- Autoria: Dante Testa https://dantetesta.com.br — 15/04/2026 -->
+</body>
+</html>
